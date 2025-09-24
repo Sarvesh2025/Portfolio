@@ -1,0 +1,100 @@
+<section id="skills" class="py-20">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">Skills & Expertise</h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+        <p class="text-muted-foreground mt-4 max-w-2xl mx-auto">
+          A comprehensive overview of my technical skills and expertise across different domains
+        </p>
+      </div>
+
+      <!-- Skills Grid -->
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div 
+          *ngFor="let category of skillCategories" 
+          class="space-y-6">
+          <!-- Category Title -->
+          <div class="text-center">
+            <h3 class="text-xl font-semibold mb-4">{{ category.title }}</h3>
+          </div>
+
+          <!-- Skills List -->
+          <div class="space-y-4">
+            <div 
+              *ngFor="let skill of category.skills" 
+              class="space-y-2">
+              <!-- Skill Header -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <span class="text-lg">{{ skill.icon }}</span>
+                  <span class="font-medium text-foreground">{{ skill.name }}</span>
+                </div>
+                <span class="text-sm text-muted-foreground">{{ skill.level }}%</span>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="w-full bg-muted rounded-full h-2">
+                <div 
+                  class="h-2 rounded-full transition-all duration-1000 ease-out"
+                  [class]="getSkillColor(skill.level)"
+                  [style.width.%]="skill.level">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Skills -->
+      <div class="mt-16">
+        <h3 class="text-2xl font-semibold text-center mb-8">Additional Skills</h3>
+        <div class="flex flex-wrap justify-center gap-3">
+          <app-badge 
+            *ngFor="let skill of ['Responsive Design', 'UI/UX Design', 'API Integration', 'Version Control', 'Testing', 'Performance Optimization', 'Cross-browser Compatibility', 'Mobile Development', 'DevOps', 'Cloud Computing']"
+            variant="secondary"
+            class="px-4 py-2">
+            {{ skill }}
+          </app-badge>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="mt-16">
+        <h3 class="text-2xl font-semibold text-center mb-8">Certifications</h3>
+        <div class="grid md:grid-cols-3 gap-6">
+          <app-card class="p-6 text-center hover:shadow-lg transition-shadow">
+            <div class="w-16 h-16 bg-primary/10 rounded-full mx-auto mb-4 flex items-center justify-center">
+              <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <h4 class="font-semibold mb-2">Angular Developer</h4>
+            <p class="text-sm text-muted-foreground">Google Certification</p>
+          </app-card>
+
+          <app-card class="p-6 text-center hover:shadow-lg transition-shadow">
+            <div class="w-16 h-16 bg-primary/10 rounded-full mx-auto mb-4 flex items-center justify-center">
+              <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <h4 class="font-semibold mb-2">AWS Solutions Architect</h4>
+            <p class="text-sm text-muted-foreground">Amazon Web Services</p>
+          </app-card>
+
+          <app-card class="p-6 text-center hover:shadow-lg transition-shadow">
+            <div class="w-16 h-16 bg-primary/10 rounded-full mx-auto mb-4 flex items-center justify-center">
+              <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <h4 class="font-semibold mb-2">UI/UX Design</h4>
+            <p class="text-sm text-muted-foreground">Design Institute</p>
+          </app-card>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
